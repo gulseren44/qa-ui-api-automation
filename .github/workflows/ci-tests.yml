@@ -47,7 +47,7 @@ jobs:
           cache: 'maven'
 
       - name: Playwright Chromium tarayıcısını kur
-        run: mvn exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps chromium"
+        run: mvn test-compile exec:java -e -Dexec.classpathScope=test -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps chromium"
 
       - name: Tüm testleri (UI + API + Hibrit) koş
         env:
