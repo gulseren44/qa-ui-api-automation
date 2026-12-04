@@ -1,8 +1,5 @@
 package tests;
 
-import io.restassured.internal.http.HttpResponseException;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import config.ConfigReader;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
@@ -16,6 +13,8 @@ import java.util.List;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 @Tag("api")
 @Tag("smoke")
@@ -70,17 +69,26 @@ public class AgendaApiTest {
     }
 
     @Test
-    @DisplayName("TC-09 (API): Geçersiz token ile agenda_days erişimi 401 ile reddedilmeli")
+    @DisplayName("API-04: Geçersiz token ile ajanda verisine erişim reddedilmeli (401)")
     void gecersizTokenIleVeriErisimiReddedilmeli() {
-        HttpResponseException hata = assertThrows(HttpResponseException.class, () ->
-                given()
-                        .header("apikey", API_KEY)
-                        .header("Authorization", "Bearer gecersiz-sahte-token-123")
-                        .queryParam("select", "content")
-                        .when()
-                        .get("/rest/v1/agenda_days")
-        );
+        try {
+            int statusCode = given()
+                    .header("apikey", API_KEY)
+                    .header("Authorization", "Bearer gecersiz.sahte.token")
+                    .queryParam("select", "*")
+                    .when()
+                    .get("/rest/v1/agenda_days")
+                    .then()
+                    .extract()
+                    .statusCode();
 
-        assertEquals(401, hata.getStatusCode(), "Sunucu 401 Unauthorized dönmeliydi!");
+            assertEquals(401, statusCode, "Geçersiz token ile 401 dönmeliydi!");
+        } catch (Exception e) {
+            if (e instanceof io.restassured.internal.http.HttpResponseException httpEx) {
+                assertEquals(401, httpEx.getStatusCode(), "Geçersiz token ile 401 dönmeliydi!");
+            } else {
+                fail("Beklenmeyen bir hata oluştu: " + e.getMessage());
+            }
+        }
     }
 }
