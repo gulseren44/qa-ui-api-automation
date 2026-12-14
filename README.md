@@ -28,6 +28,7 @@ qa-ui-api-automation
 ├── .github/workflows/ci-tests.yml   # Katmanlı GitHub Actions CI/CD hattı
 ├── docs/
 │   ├── test-plan.md                 # Test planı ve risk matrisi
+│   ├── test-summary-report.md       # Test özet raporu ve metrikler
 │   ├── bug-report-template.md       # Standart hata raporu şablonu
 │   └── images/                      # Allure ve CI ekran görüntüleri
 └── src/test/
