@@ -38,4 +38,30 @@ qa-ui-api-automation
     │   ├── pages/                   # LoginPage, AgendaPage (POM)
     │   └── tests/                   # UI, API ve Hibrit test sınıfları
     └── resources/
-        └── config.example.properties
+        └── config.example.properties 
+```
+## Kurulum ve Çalıştırma
+
+1. `src/test/resources/config.example.properties` dosyasını kopyalayarak aynı dizinde `config.properties` oluşturun ve ortam bilgilerinizi girin.
+2. Testleri etiket bazlı veya toplu çalıştırın:
+
+```bash
+# Sadece API Smoke testleri
+mvn test -Dgroups=api
+
+# Tüm UI, API ve Hibrit regresyon testleri
+mvn clean test
+
+# Allure HTML raporunu yerel tarayıcıda açma
+mvn allure:serve
+```
+
+## CI/CD ve Raporlama
+
+Her `push` ve `pull_request` işleminde GitHub Actions önce hızlı **API Smoke** testlerini koşar; başarılı olursa Playwright Chromium kurulumunu yapıp tüm **UI + API Regresyon** paketini headless modda çalıştırır ve **Allure HTML raporunu** artifact olarak üretir.
+
+### Allure Test Raporu
+![Allure Report](docs/images/allure-report.png)
+
+### GitHub Actions Pipeline
+![GitHub Actions](docs/images/ci-pipeline.png)
